@@ -1,0 +1,53 @@
+{
+  "name": "terminai",
+  "version": "0.1.0",
+  "description": "AI-powered terminal assistant built with Bun and Ink",
+  "keywords": [
+    "ai",
+    "terminal",
+    "cli",
+    "bun",
+    "ink",
+    "assistant",
+    "chat",
+    "bash"
+  ],
+  "author": "Marcus Hohlbein",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcushohlbein/terminai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marcushohlbein/terminai/issues"
+  },
+  "homepage": "https://github.com/marcushohlbein/terminai#readme",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "biome check --write .",
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "check-types": "turbo check-types",
+    "dev:native": "turbo -F native dev",
+    "dev:web": "turbo -F web dev",
+    "dev:server": "turbo -F server dev"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.8",
+    "@biomejs/biome": "2.2.5",
+    "ultracite": "5.5.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.3"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
+      "bun x ultracite fix"
+    ]
+  },
+  "packageManager": "bun@1.2.19"
+}

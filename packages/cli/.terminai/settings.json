@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "default": "ask",
+    "allow": [],
+    "ask": [],
+    "deny": ["Bash(rm:*)"]
+  }
+}
