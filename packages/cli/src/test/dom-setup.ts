@@ -1,6 +1,22 @@
 // DOM setup for tests - ensure this runs before any tests
 console.log("Setting up DOM environment for tests...");
 
+// Type definitions for fallback DOM objects
+type FallbackDocument = {
+  createElement: () => Record<string, never>;
+  querySelector: () => null;
+  querySelectorAll: () => never[];
+  addEventListener: () => void;
+  removeEventListener: () => void;
+  body: Record<string, never>;
+};
+
+type FallbackWindow = {
+  addEventListener: () => void;
+  removeEventListener: () => void;
+  document: FallbackDocument;
+};
+
 // Force DOM setup regardless of current state
 try {
   const { JSDOM } = require("jsdom");
@@ -30,14 +46,22 @@ try {
     createElement: () => ({}),
     querySelector: () => null,
     querySelectorAll: () => [],
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    addEventListener: () => {
+      // No-op for test environment
+    },
+    removeEventListener: () => {
+      // No-op for test environment
+    },
     body: {},
-  } as any;
+  } as FallbackDocument;
   globalThis.window = {
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    addEventListener: () => {
+      // No-op for test environment
+    },
+    removeEventListener: () => {
+      // No-op for test environment
+    },
     document: globalThis.document,
-  } as any;
+  } as FallbackWindow;
   console.log("Using fallback DOM environment");
 }

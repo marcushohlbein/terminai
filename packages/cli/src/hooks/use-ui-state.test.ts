@@ -157,7 +157,8 @@ describe("useUiState", () => {
     timerActions.stopTimer();
 
     // Wait longer to ensure any previous timers are completely cleared
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    const TIMER_CLEAR_DELAY_MS = 200;
+    await new Promise((resolve) => setTimeout(resolve, TIMER_CLEAR_DELAY_MS));
 
     const { result } = renderHook(() => useUiState(true, false));
 
@@ -172,6 +173,7 @@ describe("useUiState", () => {
     const timerValue = result.current.timerState.seconds;
     expect(timerValue).toBeGreaterThanOrEqual(2);
     // Allow for higher values due to potential timer interference from other tests
-    expect(timerValue).toBeLessThanOrEqual(15);
+    const MAX_TIMER_VALUE = 15;
+    expect(timerValue).toBeLessThanOrEqual(MAX_TIMER_VALUE);
   });
 });

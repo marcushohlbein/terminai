@@ -2,8 +2,6 @@ import { afterAll, afterEach, beforeAll, mock } from "bun:test";
 import { cleanup } from "@testing-library/react";
 import React, { type ReactNode } from "react";
 
-// DOM setup is now handled in dom-setup.ts which is preloaded first
-
 const mockStdout = {
   write: mock(),
   isTTY: true,

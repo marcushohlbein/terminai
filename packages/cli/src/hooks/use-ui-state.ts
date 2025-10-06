@@ -48,7 +48,7 @@ export const useUiState = (isLoading: boolean, isBashExecuting: boolean) => {
         timerIntervalRef.current = null;
       }
     };
-  }, [isLoading, isBashExecuting]);
+  }, [isLoading, isBashExecuting, timerState.isActive]);
 
   return {
     statusInfo,
