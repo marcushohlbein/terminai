@@ -1,3 +1,4 @@
+import { nanoid } from "nanoid";
 import { useCallback, useRef } from "react";
 import type { BashManager } from "@/types/bash.js";
 import { chatActions } from "../store/chat-store.js";
@@ -175,13 +176,11 @@ export const useBash = (config: BashConfig): BashState => {
 
   const executeCommandWithPermission = useCallback(
     (command: string): string => {
-      // In bash mode, execute commands directly without permission checks
-      // Permission system is disabled for bash mode as users are responsible for their own commands
-      const commandId = executionPermissions.registerPendingExecution(command);
+      const commandId = `exec-${nanoid()}`;
       executeCommand(commandId, command);
       return commandId;
     },
-    [executionPermissions, executeCommand]
+    [executeCommand]
   );
 
   const stopCurrentCommand = useCallback(() => {
@@ -227,7 +226,7 @@ export const useBash = (config: BashConfig): BashState => {
     handlePermissionResponse: executionPermissions.handlePermissionResponse,
     cancelPendingCommand: executionPermissions.cancelPendingExecution,
     isBashRunning: bashStateRef.current.isRunning,
-    currentCommandId: bashStateRef.current.currentCommandId,
+    currentCommandId: bashStateRef.current.currentCommandId ?? null,
 
     bashExecution,
   };
