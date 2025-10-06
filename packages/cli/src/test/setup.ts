@@ -2,18 +2,7 @@ import { afterAll, afterEach, beforeAll, mock } from "bun:test";
 import { cleanup } from "@testing-library/react";
 import React, { type ReactNode } from "react";
 
-if (typeof globalThis.document === "undefined") {
-  const { JSDOM } = require("jsdom");
-  const dom = new JSDOM("<!DOCTYPE html><html><body></body></html>", {
-    url: "http://localhost",
-    pretendToBeVisual: true,
-    resources: "usable",
-  });
-
-  globalThis.window = dom.window as Window & typeof globalThis;
-  globalThis.document = dom.window.document;
-  globalThis.navigator = dom.window.navigator;
-}
+// DOM setup is now handled in dom-setup.ts which is preloaded first
 
 const mockStdout = {
   write: mock(),

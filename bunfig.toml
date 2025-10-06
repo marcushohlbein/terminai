@@ -1,2 +1,5 @@
 [install]
 linker = "isolated"
+
+[test]
+preload = ["./packages/cli/src/test/dom-setup.ts"]

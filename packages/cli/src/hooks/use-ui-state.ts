@@ -24,6 +24,12 @@ export const useUiState = (isLoading: boolean, isBashExecuting: boolean) => {
   useEffect(() => {
     const isActive = isLoading || isBashExecuting;
 
+    // Clear any existing interval first
+    if (timerIntervalRef.current) {
+      clearInterval(timerIntervalRef.current);
+      timerIntervalRef.current = null;
+    }
+
     if (isActive) {
       if (!timerState.isActive) {
         timerActions.startTimer();
@@ -34,19 +40,15 @@ export const useUiState = (isLoading: boolean, isBashExecuting: boolean) => {
       }, TIMER_UPDATE_INTERVAL_MS);
     } else {
       timerActions.stopTimer();
-
-      if (timerIntervalRef.current) {
-        clearInterval(timerIntervalRef.current);
-        timerIntervalRef.current = null;
-      }
     }
 
     return () => {
       if (timerIntervalRef.current) {
         clearInterval(timerIntervalRef.current);
+        timerIntervalRef.current = null;
       }
     };
-  }, [isLoading, isBashExecuting, timerState.isActive]);
+  }, [isLoading, isBashExecuting]);
 
   return {
     statusInfo,
