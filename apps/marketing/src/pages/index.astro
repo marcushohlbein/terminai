@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Terminai - AI-Powered Terminal Assistant">
+  <main class="min-h-screen">
+    {/* Hero Section */}
+    <section class="py-32 md:py-48 text-center">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-bg-secondary border border-border rounded-full text-sm text-text-secondary mb-8">
+          <span>⌘</span> AI-Powered
+        </div>
+        
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+          Your Terminal,<br />
+          <span class="bg-gradient-to-r from-accent-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
+            Supercharged
+          </span>
+        </h1>
+        
+        <p class="text-lg md:text-xl text-text-secondary max-w-xl mx-auto mb-12 leading-relaxed">
+          Meet Terminai — the intelligent terminal assistant that understands your intent,
+          automates your workflows, and helps you ship faster.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a 
+            href="#install" 
+            class="inline-flex items-center gap-2 px-8 py-4 bg-text-primary text-bg-primary font-medium rounded-lg text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_40px_rgba(255,255,255,0.1)]"
+          >
+            <span class="text-accent-primary">$</span> npm install -g terminai
+          </a>
+          <a 
+            href="#docs" 
+            class="inline-flex items-center px-8 py-4 border border-border text-text-primary font-medium rounded-lg text-sm transition-all duration-200 hover:border-text-secondary hover:bg-bg-secondary"
+          >
+            View Documentation
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {/* Features Section */}
+    <section class="py-24 bg-bg-secondary">
+      <div class="max-w-7xl mx-auto px-8">
+        <h2 class="text-3xl md:text-4xl font-semibold text-center mb-16 text-text-primary">
+          Why Terminai?
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="p-8 bg-bg-primary border border-border rounded-2xl transition-all duration-200 hover:border-text-tertiary hover:-translate-y-1">
+            <div class="text-3xl mb-4">⚡</div>
+            <h3 class="text-xl font-semibold mb-3 text-text-primary">Natural Language</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">
+              Ask in plain English. "Deploy the app to staging" — we'll handle the rest.
+            </p>
+          </div>
+          
+          <div class="p-8 bg-bg-primary border border-border rounded-2xl transition-all duration-200 hover:border-text-tertiary hover:-translate-y-1">
+            <div class="text-3xl mb-4">🔒</div>
+            <h3 class="text-xl font-semibold mb-3 text-text-primary">Local First</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">
+              Your code stays on your machine. Privacy and security built-in.
+            </p>
+          </div>
+          
+          <div class="p-8 bg-bg-primary border border-border rounded-2xl transition-all duration-200 hover:border-text-tertiary hover:-translate-y-1">
+            <div class="text-3xl mb-4">🚀</div>
+            <h3 class="text-xl font-semibold mb-3 text-text-primary">Context Aware</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">
+              Understands your project structure, git history, and dependencies.
+            </p>
+          </div>
+          
+          <div class="p-8 bg-bg-primary border border-border rounded-2xl transition-all duration-200 hover:border-text-tertiary hover:-translate-y-1">
+            <div class="text-3xl mb-4">🛠️</div>
+            <h3 class="text-xl font-semibold mb-3 text-text-primary">Extensible</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">
+              Custom commands, workflows, and integrations. Make it yours.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Demo Section */}
+    <section class="py-24 bg-bg-primary">
+      <div class="max-w-4xl mx-auto px-8">
+        <div class="bg-bg-secondary border border-border rounded-2xl overflow-hidden">
+          {/* Terminal Header */}
+          <div class="flex items-center px-4 py-4 bg-bg-tertiary border-b border-border">
+            <div class="flex gap-2 mr-auto">
+              <span class="w-3 h-3 rounded-full bg-red-500"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500"></span>
+            </div>
+            <span class="ml-auto mr-auto -translate-x-[27px] text-text-tertiary text-sm">terminai</span>
+          </div>
+          
+          {/* Terminal Body */}
+          <div class="p-6 text-sm leading-loose">
+            <div class="mb-2">
+              <span class="text-accent-primary mr-3">$</span>
+              <span class="text-text-primary">terminai "create a react component for a button"</span>
+            </div>
+            <div class="text-text-secondary pl-6 mb-2">
+              <span class="text-text-tertiary italic">// Creating Button component...</span>
+            </div>
+            <div class="text-text-secondary pl-6 mb-2">
+              <span class="text-green-500">✓</span> Generated src/components/Button.tsx
+            </div>
+            <div class="text-text-secondary pl-6 mb-2">
+              <span class="text-green-500">✓</span> Added Storybook story
+            </div>
+            <div class="text-text-secondary pl-6 mb-2">
+              <span class="text-green-500">✓</span> Created unit tests
+            </div>
+            <div class="mb-2">
+              <span class="text-accent-primary animate-blink">_</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Footer */}
+    <footer class="py-16 bg-bg-secondary border-t border-border text-center">
+      <div class="max-w-7xl mx-auto px-8">
+        <p class="text-text-tertiary mb-6">Built with care by the Terminai team.</p>
+        <div class="flex gap-8 justify-center">
+          <a href="https://github.com/marcushohlbein/terminai" class="text-text-secondary text-sm hover:text-text-primary transition-colors duration-200">
+            GitHub
+          </a>
+          <a href="#docs" class="text-text-secondary text-sm hover:text-text-primary transition-colors duration-200">
+            Docs
+          </a>
+          <a href="#community" class="text-text-secondary text-sm hover:text-text-primary transition-colors duration-200">
+            Community
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</Layout>
