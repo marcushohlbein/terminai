@@ -1,0 +1,385 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Terminai - AI-Powered Terminal Assistant">
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">⌘ AI-Powered</div>
+        <h1 class="title">
+          Your Terminal,<br />
+          <span class="gradient">Supercharged</span>
+        </h1>
+        <p class="subtitle">
+          Meet Terminai — the intelligent terminal assistant that understands your intent,
+          automates your workflows, and helps you ship faster.
+        </p>
+        <div class="cta-group">
+          <a href="#install" class="cta-primary">
+            <span class="prompt">$</span> npm install -g terminai
+          </a>
+          <a href="#docs" class="cta-secondary">View Documentation</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">Why Terminai?</h2>
+        <div class="grid">
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Natural Language</h3>
+            <p>Ask in plain English. "Deploy the app to staging" — we'll handle the rest.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Local First</h3>
+            <p>Your code stays on your machine. Privacy and security built-in.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Context Aware</h3>
+            <p>Understands your project structure, git history, and dependencies.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛠️</div>
+            <h3>Extensible</h3>
+            <p>Custom commands, workflows, and integrations. Make it yours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo">
+      <div class="container">
+        <div class="terminal">
+          <div class="terminal-header">
+            <div class="terminal-buttons">
+              <span class="btn-close"></span>
+              <span class="btn-minimize"></span>
+              <span class="btn-maximize"></span>
+            </div>
+            <span class="terminal-title">terminai</span>
+          </div>
+          <div class="terminal-body">
+            <div class="line">
+              <span class="prompt">$</span>
+              <span class="command">terminai "create a react component for a button"</span>
+            </div>
+            <div class="line output">
+              <span class="comment">// Creating Button component...</span>
+            </div>
+            <div class="line output">
+              <span class="success">✓</span> Generated src/components/Button.tsx
+            </div>
+            <div class="line output">
+              <span class="success">✓</span> Added Storybook story
+            </div>
+            <div class="line output">
+              <span class="success">✓</span> Created unit tests
+            </div>
+            <div class="line">
+              <span class="cursor">_</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Built with care by the Terminai team.</p>
+        <div class="links">
+          <a href="https://github.com/marcushohlbein/terminai">GitHub</a>
+          <a href="#docs">Docs</a>
+          <a href="#community">Community</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  main {
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 8rem 0 6rem;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .gradient {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    font-weight: 500;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cta-primary:hover {
+    color: var(--bg-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(255, 255, 255, 0.1);
+  }
+
+  .cta-primary .prompt {
+    color: var(--accent-primary);
+  }
+
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-weight: 500;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .cta-secondary:hover {
+    border-color: var(--text-secondary);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+
+  /* Features Section */
+  .features {
+    padding: 6rem 0;
+    background: var(--bg-secondary);
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+    color: var(--text-primary);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature-card {
+    padding: 2rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .feature-card:hover {
+    border-color: var(--text-tertiary);
+    transform: translateY(-4px);
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+  }
+
+  .feature-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* Demo Section */
+  .demo {
+    padding: 6rem 0;
+    background: var(--bg-primary);
+  }
+
+  .terminal {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .terminal-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-right: auto;
+  }
+
+  .terminal-buttons span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .btn-close { background: #ef4444; }
+  .btn-minimize { background: #f59e0b; }
+  .btn-maximize { background: #22c55e; }
+
+  .terminal-title {
+    margin-left: auto;
+    margin-right: auto;
+    transform: translateX(-27px);
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .line {
+    margin-bottom: 0.5rem;
+  }
+
+  .line .prompt {
+    color: var(--accent-primary);
+    margin-right: 0.75rem;
+  }
+
+  .line .command {
+    color: var(--text-primary);
+  }
+
+  .line.output {
+    color: var(--text-secondary);
+    padding-left: 1.5rem;
+  }
+
+  .line .comment {
+    color: var(--text-tertiary);
+    font-style: italic;
+  }
+
+  .line .success {
+    color: #22c55e;
+  }
+
+  .cursor {
+    color: var(--accent-primary);
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* Footer */
+  .footer {
+    padding: 4rem 0;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+  }
+
+  .footer p {
+    color: var(--text-tertiary);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer .links {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+  }
+
+  .footer a {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .footer a:hover {
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding: 6rem 0 4rem;
+    }
+
+    .cta-group {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta-primary, .cta-secondary {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
